@@ -51,7 +51,7 @@ def _build_sycl_extension():
 
     ext_modules = [
         cpp_extension.SyclExtension(
-            "lmcache.xpu_ops",
+            "lmcache_xpu_device_with_native.xpu_ops",
             sources=sycl_sources,
             include_dirs=include_dirs,
             library_dirs=library_dirs,

@@ -2,7 +2,8 @@
 
 `lmcache_xpu_device_with_native` is an out-of-tree LMCache XPU device plugin
 that carries both the XPU platform registration layer and the native SYCL
-extension sources needed to build `lmcache.xpu_ops`.
+extension sources needed to build
+`lmcache_xpu_device_with_native.xpu_ops`.
 
 Its purpose is to let an LMCache checkout remove the built-in XPU platform
 package and `csrc/sycl` implementation, then restore XPU functionality by
@@ -13,8 +14,8 @@ installing this external package into the same Python environment.
 - `device_type="xpu"` registration through the `lmcache.device_plugins`
   entry-point group
 - `XpuDeviceSpec` hardware detection
-- `XpuDeviceOps` lazy binding to `lmcache.xpu_ops`
-- native SYCL sources for `lmcache.xpu_ops`
+- `XpuDeviceOps` lazy binding to `lmcache_xpu_device_with_native.xpu_ops`
+- native SYCL sources for `lmcache_xpu_device_with_native.xpu_ops`
 
 ## What stays in LMCache
 
@@ -41,8 +42,9 @@ The wheel is written to `dist/`.
 Install the wheel into the same environment as LMCache:
 
 ```bash
-uv pip install dist/lmcache_xpu_device_with_native-0.1.0-*.whl
+uv pip install dist/lmcache_xpu_device_with_native-0.1.4-*.whl
 ```
 
 After installation, LMCache should resolve the `xpu` backend through this
-package's entry point and import `lmcache.xpu_ops` from this wheel.
+package's entry point and import
+`lmcache_xpu_device_with_native.xpu_ops` from this wheel.

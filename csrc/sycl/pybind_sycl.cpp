@@ -2,7 +2,7 @@
 
 //
 // Python bindings for the SYCL/XPU memory and CacheGen kernels.
-// Exposed as `lmcache.xpu_ops`.
+// Exposed as `lmcache_xpu_device_with_native.xpu_ops`.
 //
 #include <pybind11/pybind11.h>
 #include <torch/torch.h>

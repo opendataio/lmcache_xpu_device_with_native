@@ -25,10 +25,11 @@ class XpuDeviceOps(DeviceOps):
         self._native_bound = True
         try:
             # First Party
-            import lmcache.xpu_ops as sycl
+            import lmcache_xpu_device_with_native.xpu_ops as sycl
         except ImportError:
             logger.warning(
-                "lmcache.xpu_ops not built from the external XPU device wheel; "
+                "lmcache_xpu_device_with_native.xpu_ops not built from the "
+                "external XPU device wheel; "
                 "XpuDeviceOps stays on the torch baseline for all ops."
             )
             return

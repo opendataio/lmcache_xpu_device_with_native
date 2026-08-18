@@ -2,7 +2,7 @@
 //
 // Declarations of SYCL/XPU implementations of CacheGen + RoPE kernels.
 // Implementations live in csrc/sycl/*.cpp and are exposed to Python via
-// lmcache.xpu_ops.
+// lmcache_xpu_device_with_native.xpu_ops.
 //
 #pragma once
 
