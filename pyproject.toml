@@ -1,0 +1,27 @@
+[build-system]
+requires = [
+    "ninja",
+    "packaging>=24.2",
+    "setuptools>=77,<81",
+    "torch==2.13.0",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lmcache-xpu-device-with-native"
+version = "0.1.0"
+description = "External XPU device plugin for LMCache with native SYCL ops."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "OpenDataIO", email = "307499405@qq.com" }]
+dependencies = ["lmcache", "torch"]
+
+[project.entry-points."lmcache.device_plugins"]
+xpu = "lmcache_xpu_device_with_native.device:XpuDeviceSpec"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lmcache_xpu_device_with_native", "lmcache_xpu_device_with_native*"]
