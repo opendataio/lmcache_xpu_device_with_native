@@ -7,7 +7,7 @@
 #include <pybind11/pybind11.h>
 #include <torch/torch.h>
 
-#include "../kv_transfer_types.h"
+#include "kv_transfer_types.h"
 #include "cachegen_kernels_sycl.h"
 #include "mem_kernels_sycl.h"
 

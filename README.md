@@ -24,10 +24,12 @@ installing this external package into the same Python environment.
 ## Build
 
 This package must be built in an environment where Intel oneAPI is already
-enabled and `icpx` is available.
+enabled and `icpx` is available. It also expects the LMCache checkout to
+provide the shared public headers from `csrc/`.
 
 ```bash
 source /opt/intel/oneapi/setvars.sh
+export LMCACHE_CSRC_INCLUDE_DIR=/path/to/LMCache/csrc
 uv pip install build
 python -m build --wheel --no-isolation
 ```

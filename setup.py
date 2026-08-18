@@ -9,6 +9,22 @@ import sys
 # Third Party
 from setuptools import find_packages, setup
 
+
+def _resolve_lmcache_csrc_include_dir() -> str:
+    csrc_dir = os.environ.get("LMCACHE_CSRC_INCLUDE_DIR")
+    if not csrc_dir:
+        raise RuntimeError(
+            "LMCACHE_CSRC_INCLUDE_DIR is required and must point to the "
+            "LMCache checkout csrc directory"
+        )
+    if not os.path.isdir(csrc_dir):
+        raise RuntimeError(
+            "LMCACHE_CSRC_INCLUDE_DIR does not exist or is not a directory: "
+            f"{csrc_dir}"
+        )
+    return csrc_dir
+
+
 def _build_sycl_extension():
     if "sdist" in sys.argv or os.environ.get("NO_NATIVE_EXT", "0") == "1":
         return [], {}
@@ -21,7 +37,8 @@ def _build_sycl_extension():
 
     os.environ["CXX"] = "icpx"
     oneapi_root = os.environ.get("ONEAPI_ROOT", "/opt/intel/oneapi")
-    include_dirs = [f"{oneapi_root}/include"]
+    lmcache_csrc_include_dir = _resolve_lmcache_csrc_include_dir()
+    include_dirs = [f"{oneapi_root}/include", lmcache_csrc_include_dir]
     library_dirs = [f"{oneapi_root}/lib"]
     sycl_sources = [
         "csrc/sycl/pybind_sycl.cpp",

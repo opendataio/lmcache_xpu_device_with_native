@@ -5,7 +5,7 @@
 #include <torch/all.h>
 #include <ATen/ATen.h>
 #include <c10/util/Exception.h>
-#include "../kv_transfer_types.h"
+#include "kv_transfer_types.h"
 
 void multi_layer_kv_transfer(
     torch::Tensor& key_value, const torch::Tensor& key_value_ptrs,
